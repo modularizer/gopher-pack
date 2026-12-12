@@ -20,7 +20,7 @@ npm run verify-pack -- my-pack
 npm run export -- my-pack sunset-club.gopherpack
 ```
 
-Use `prop`, `course`, or `bundle` when scaffolding. To publish your changes with this repository's Pages workflow, edit `examples/starter` or set the `PACK_DIR` repository variable to the path you use. Keep the package ID stable; bump the version when changing the content.
+Use `prop`, `course`, or `bundle` when scaffolding. To publish your changes, edit `examples/starter` or pass your folder as `--pack my-pack` to the build command. The Actions workflow validates and builds; it does not deploy. Keep the package ID stable; bump the version when changing the content.
 
 | Command | What it does |
 | --- | --- |
@@ -33,9 +33,15 @@ Use `prop`, `course`, or `bundle` when scaffolding. To publish your changes with
 
 ## Publish on Pages
 
-In your copy of the repo, go to **Settings → Pages → Build and deployment → Source → GitHub Actions**, then run **Publish pack to Pages** from **Actions**. A push affecting the pack or build files also runs it. See GitHub’s [Pages setup instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+Use **Settings → Pages → Build and deployment → Source → Deploy from a branch**, choose **gh-pages / (root)**, and save. The official template includes that branch. In a fork or generated copy, create it if it’s not there. See GitHub's [branch publishing instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
-The release page offers **Open in Gopher** and **Download pack**. The first opens Gopher’s confirmation screen with a direct HTTPS URL and byte-for-byte checksum of the hosted file. It does not download before the player confirms. Use the URL from your own Pages deployment, not a GitHub `blob` page or a redirecting download URL. The current public game has not enabled pack imports yet, so the release page initially shows direct download and compatible-build instructions. Once the importer is live, set the repository variable `GOPHER_OPEN_ENABLED=true` and publish again. Set `GOPHER_GAME_URL` to point at a different compatible game build. If you replace the published bytes, share the new checksum-pinned link; old links will intentionally reject the change.
+```sh
+npm run build -- --base-url https://YOUR-NAME.github.io/YOUR-REPO/
+```
+
+Put the **contents** of `dist/` at the root of the `gh-pages` branch and commit there, including `.nojekyll`. To refresh the site, rebuild and update that branch. The validation workflow never pushes or deploys.
+
+**Download pack** always works once Pages is live. You can enable **Open in Gopher** with `GOPHER_OPEN_ENABLED=true` when building against a Gopher version that supports pack imports. Set `GOPHER_GAME_URL` to target a different compatible build. The generated link opens Gopher’s confirmation screen with a direct HTTPS URL and checksum, and nothing is downloaded before the player confirms. Use the URL from your own deployment, not a GitHub `blob` page or a redirecting download URL. If you replace the published bytes, share the new checksum-pinned link.
 
 ## Boundaries
 
