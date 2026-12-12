@@ -4,6 +4,14 @@ Make something your gopher can wear, a gag you can send to a friend, or a course
 
 [Download Trail Kit](https://raw.githubusercontent.com/modularizer/gopher-pack/main/releases/trail-kit-v1.0.0.gopherpack) · [Authoring with AI](docs/prompts.md) · [Rig and slingshots](docs/rig-and-slingshots.md) · [Pack format](docs/format.md)
 
+## Make a pack with AI
+
+Copy this into your AI tool and add your idea after the colon:
+
+```text
+Read https://github.com/modularizer/gopher-pack and make me a custom Gopher Slingshot pack to:
+```
+
 ## Try it first
 
 1. Install **Node.js 22.12+**. No npm install or API key is needed.
