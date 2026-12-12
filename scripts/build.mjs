@@ -19,7 +19,7 @@ for (let index = 0; index < commands.length; index += 2) {
 const folder = resolve(root, options.get("--pack") ?? (process.env.PACK_DIR || "examples/starter"));
 const baseSource = options.get("--base-url") ?? process.env.PAGES_BASE_URL;
 const gameBase = options.get("--game-url") ?? (process.env.GOPHER_GAME_URL || undefined);
-const openEnabled = process.env.GOPHER_OPEN_ENABLED === "true";
+const openEnabled = process.env.GOPHER_OPEN_ENABLED !== "false";
 const base = baseSource ? publicHttps(baseSource, "Pages base URL") : undefined;
 if (base?.search) throw new Error("Pages base URL cannot have a query.");
 if (base) base.pathname = base.pathname.replace(/\/?$/, "/");
@@ -66,7 +66,7 @@ const substitutions = {
   SHA256: sha256,
   OPEN: gopherLink && openEnabled ? '<a class="primary" href="' + escaped(gopherLink) + '">Open in Gopher</a>' : "",
   NOTE: gopherLink && openEnabled ?
-    "Gopher asks for approval before downloading and verifies the exact package." :
+    "Gopher asks before downloading and verifies the exact file. You can also download the pack and add it from My Gopher → Packs." :
     "To install manually in a compatible Gopher build, open My Gopher → Packs → Add pack and choose the downloaded file. Older game builds without Packs cannot import it.",
 };
 await writeFile(join(destination, "index.html"), page.replace(/@@([A-Z0-9_]+)@@/g, (_match, key) => {

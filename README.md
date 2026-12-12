@@ -41,7 +41,7 @@ npm run build -- --base-url https://YOUR-NAME.github.io/YOUR-REPO/
 
 Put the **contents** of `dist/` at the root of the `gh-pages` branch and commit there, including `.nojekyll`. To refresh the site, rebuild and update that branch. The validation workflow never pushes or deploys.
 
-**Download pack** always works once Pages is live. You can enable **Open in Gopher** with `GOPHER_OPEN_ENABLED=true` when building against a Gopher version that supports pack imports. Set `GOPHER_GAME_URL` to target a different compatible build. The generated link opens Gopher’s confirmation screen with a direct HTTPS URL and checksum, and nothing is downloaded before the player confirms. Use the URL from your own deployment, not a GitHub `blob` page or a redirecting download URL. If you replace the published bytes, share the new checksum-pinned link.
+**Download pack** always works once Pages is live. **Open in Gopher** is included by default when you supply a public Pages base URL. Set `GOPHER_OPEN_ENABLED=false` to build a download-only page. Set `GOPHER_GAME_URL` to target a different compatible build. The generated link opens Gopher’s confirmation screen with a direct HTTPS URL and checksum, and nothing is downloaded before the player confirms. Use the URL from your own deployment, not a GitHub `blob` page or a redirecting download URL. If you replace the published bytes, share the new checksum-pinned link.
 
 ## Boundaries
 
