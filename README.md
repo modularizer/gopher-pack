@@ -2,7 +2,7 @@
 
 Make something your gopher can wear, a gag you can send to a friend, or a course you can play. This is a small, working starter kit, not a fork of the game. **Trail Kit** includes an original 3D compass, a sendable gag, and an Atlantic cities and trivia course in separate child packs.
 
-[Open the pack release page](https://modularizer.github.io/gopher-pack/) · [Authoring with AI](docs/prompts.md) · [Rig and slingshots](docs/rig-and-slingshots.md) · [Pack format](docs/format.md)
+[Download Trail Kit](https://raw.githubusercontent.com/modularizer/gopher-pack/main/releases/trail-kit-v1.0.0.gopherpack) · [Authoring with AI](docs/prompts.md) · [Rig and slingshots](docs/rig-and-slingshots.md) · [Pack format](docs/format.md)
 
 ## Try it first
 
@@ -29,13 +29,13 @@ Use `prop`, `course`, or `bundle` when scaffolding. To publish your changes with
 | `npm run dev` | Open a local preview of the release page and rebuild after example changes. Test the game by dropping the built file in, not by using a localhost download link. |
 | `npm run build` | Create the release page and pack in `dist/`. |
 | `npm run link -- https://your-name.github.io/your-repo/path.gopherpack SHA256` | Print a Gopher import link. SHA‑256 is optional; the release build always includes a checksum. |
-| `node scripts/inspect-model.mjs path/to/model.glb` | Inspect primitive, skin, joint, animation and accessor information before trying it in the game. |
+| `node --experimental-strip-types scripts/inspect-model.mjs path/to/model.glb` | Inspect primitive, skin, joint, animation and accessor information before trying it in the game. |
 
 ## Publish on Pages
 
-In your copy of the repo, go to **Settings → Pages → Build and deployment → Source → GitHub Actions**, then run **Publish pack** from **Actions**. A push affecting the pack or build files also runs it. See GitHub’s [Pages setup instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+In your copy of the repo, go to **Settings → Pages → Build and deployment → Source → GitHub Actions**, then run **Publish pack to Pages** from **Actions**. A push affecting the pack or build files also runs it. See GitHub’s [Pages setup instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
-The release page offers **Open in Gopher** and **Download pack**. The first opens Gopher’s confirmation screen with a direct HTTPS URL and byte-for-byte checksum of the hosted file. It does not download before the player confirms. Use the URL from your own Pages deployment, not a GitHub `blob` page or a redirecting download URL. A Pages deployment can succeed even if your game build has not enabled pack imports yet.
+The release page offers **Open in Gopher** and **Download pack**. The first opens Gopher’s confirmation screen with a direct HTTPS URL and byte-for-byte checksum of the hosted file. It does not download before the player confirms. Use the URL from your own Pages deployment, not a GitHub `blob` page or a redirecting download URL. The current public game has not enabled pack imports yet, so the release page initially shows direct download and compatible-build instructions. Once the importer is live, set the repository variable `GOPHER_OPEN_ENABLED=true` and publish again. Set `GOPHER_GAME_URL` to point at a different compatible game build. If you replace the published bytes, share the new checksum-pinned link; old links will intentionally reject the change.
 
 ## Boundaries
 

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>@@NAME@@ · Gopher Slingshot</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main>
+      <div class="card">
+        <svg class="crate" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 5 41 14v20L24 43 7 34V14L24 5Z" fill="#a6673b" stroke="#f7db9d" stroke-width="1.5"/>
+          <path d="M24 5 41 14l-17 9L7 14l17-9Z" fill="#e1ad5f"/>
+          <path d="m24 23 17-9v20l-17 9V23Z" fill="#754628"/>
+          <path d="m16 9 17 9v7" stroke="#fff1bb" stroke-width="2.5"/>
+        </svg>
+        <p class="eyebrow">Gopher Slingshot • Creator Pack</p>
+        <h1>@@NAME@@</h1>
+        <p class="version">Version @@VERSION@@ · @@LICENSE@@</p>
+        <div class="actions">@@OPEN@@ <a class="download" href="@@PATH@@" download>Download pack</a></div>
+        <p class="note">@@NOTE@@</p>
+        <details>
+          <summary>File details</summary>
+          <p>@@SIZE@@ · SHA-256</p>
+          <code>@@SHA256@@</code>
+          <p><a href="release.json">Release metadata</a></p>
+        </details>
+      </div>
+    </main>
+  </body>
+</html>
