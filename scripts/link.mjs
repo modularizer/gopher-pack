@@ -32,6 +32,8 @@ export function makeGopherLink(packUrl, sha256, gameBase = defaultGame) {
     fragment.set("sha256", sha256);
   }
   if (fragment.toString().length >= 4096) throw new Error("The encoded link is too long for Gopher.");
+  // Older installed game workers honor this flag and fetch the real importer HTML.
+  game.searchParams.set("guide", "1");
   game.hash = fragment.toString();
   return game.href;
 }
