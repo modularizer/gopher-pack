@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "pack": {
+    "id": "trail-kit",
+    "name": "Trail Kit",
+    "version": "1.0.0",
+    "license": "CC0-1.0"
+  },
+  "file": {
+    "path": "packs/trail-kit.gopherpack",
+    "size": 17257,
+    "sha256": "700ead56d5bfebf214aed0f4826e3515f44d4a7c4dcd2d068a19a7cdf33ece80",
+    "url": "https://modularizer.github.io/gopher-pack/packs/trail-kit.gopherpack"
+  },
+  "openInGopher": "https://modularizer.github.io/gopher-slingshot/creator-packs.html#pack=https%3A%2F%2Fmodularizer.github.io%2Fgopher-pack%2Fpacks%2Ftrail-kit.gopherpack&sha256=700ead56d5bfebf214aed0f4826e3515f44d4a7c4dcd2d068a19a7cdf33ece80",
+  "openInGopherEnabled": false
+}

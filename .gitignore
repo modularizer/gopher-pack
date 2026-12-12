@@ -1,8 +1,0 @@
-dist/
-node_modules/
-.DS_Store
-*.gopherpack
-*.blend1
-# Deliberately versioned baseline for direct downloads before Pages is enabled.
-!releases/
-!releases/*.gopherpack
